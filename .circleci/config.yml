@@ -25,6 +25,9 @@ jobs:
       - run:
           name: Maven Tests
           command: mvn test
+      - run:
+          name: Maven Integration Tests
+          command: mvn verify -Pintegration-test -pl outer-dev-loop
 
 orbs:
   maven: circleci/maven@2.4.1
