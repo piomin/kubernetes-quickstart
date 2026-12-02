@@ -1,14 +1,19 @@
 package pl.piomin.ch9.domain;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 public class Person {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+    @NotBlank
     private String firstName;
+    @NotBlank
     private String lastName;
+    @Min(0)
     private int age;
     @Enumerated(EnumType.STRING)
     private Gender gender;

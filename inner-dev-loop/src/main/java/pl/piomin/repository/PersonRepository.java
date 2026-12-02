@@ -5,6 +5,6 @@ import pl.piomin.domain.Person;
 
 import java.util.List;
 
-public interface PersonRepository extends CrudRepository<Person, Long> {
+public interface PersonRepository extends CrudRepository<Person, Integer> {
     List<Person> findByAgeGreaterThan(int age);
 }
