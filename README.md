@@ -2,7 +2,11 @@
 
 In this repository, you will find the simple Java apps to run on Kubernetes for a particular scenario.
 Currently, there are apps for:
-- Kafka (`kafka` directory)
+- Kafka (`kafka` directory): `producer`, `consumer` and the shared `common` module
+- Volumes (`volumes/files-app`): an app reading and writing files on a mounted volume
+- Basic (`basic`): a minimal Spring Boot app with a configurable message
+- Inner dev loop (`inner-dev-loop`): a Spring Boot app with PostgreSQL, built for fast development on Kubernetes (Eclipse JKube, Spring Boot DevTools)
+- Outer dev loop (`outer-dev-loop`): a Spring Boot app with PostgreSQL and unit/integration tests (Testcontainers), built with Jib
 
 In order to easily run the apps directly from the source you need to install `skaffold`.
 
@@ -16,8 +20,9 @@ I'm using those apps in the several articles on my blog. Here's the list:
 ## Usage
 
 In order to run the example apps you need to have:
-- JDK17+
+- JDK 25 (`basic` requires JDK 21+)
 - Maven
+- Docker (only for integration tests based on Testcontainers)
 - [Skaffold](https://skaffold.dev/)
 - Kubernetes cluster
 
@@ -39,3 +44,19 @@ However, first you need to install Strimzi, e.g. using its Helm chart:
 helm repo add strimzi https://strimzi.io/charts
 helm install strimzi-kafka-operator strimzi/strimzi-kafka-operator 
 ```
+
+### Tests
+
+Run unit tests for all modules:
+```shell
+mvn test
+```
+
+`inner-dev-loop` tests use Testcontainers and require Docker. In `outer-dev-loop` the `*IntegrationTests` are excluded by default, to run them use the `integration-test` profile:
+```shell
+mvn verify -Pintegration-test -pl outer-dev-loop
+```
+
+### Actuator
+
+The apps expose only the `health`, `info` (and `prometheus`, where Micrometer is on the classpath) Actuator endpoints. Health details are always shown, since the readiness probes of the database-based apps depend on the `db` health group. It is meant for demo purposes, do not use such settings in production without securing the endpoints.

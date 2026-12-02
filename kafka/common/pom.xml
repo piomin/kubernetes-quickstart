@@ -12,6 +12,7 @@
     <artifactId>common</artifactId>
 
     <properties>
+        <spring-boot.repackage.skip>true</spring-boot.repackage.skip>
         <sonar.moduleKey>${project.artifactId}</sonar.moduleKey>
     </properties>
 
