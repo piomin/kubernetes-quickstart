@@ -1,4 +1,4 @@
-package pl.piomin;
+package pl.piomin.services;
 
 import org.instancio.Instancio;
 import org.instancio.Select;
@@ -12,7 +12,7 @@ import org.springframework.boot.testcontainers.service.connection.ServiceConnect
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
-import pl.piomin.domain.Person;
+import pl.piomin.services.domain.Person;
 
 
 import static org.junit.jupiter.api.Assertions.*;

@@ -1,4 +1,4 @@
-package pl.piomin.controller;
+package pl.piomin.services.controller;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -6,8 +6,8 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
-import pl.piomin.domain.Person;
-import pl.piomin.repository.PersonRepository;
+import pl.piomin.services.domain.Person;
+import pl.piomin.services.repository.PersonRepository;
 
 import java.util.List;
 

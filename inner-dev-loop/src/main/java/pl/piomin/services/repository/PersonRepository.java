@@ -1,7 +1,7 @@
-package pl.piomin.repository;
+package pl.piomin.services.repository;
 
 import org.springframework.data.repository.CrudRepository;
-import pl.piomin.domain.Person;
+import pl.piomin.services.domain.Person;
 
 import java.util.List;
 

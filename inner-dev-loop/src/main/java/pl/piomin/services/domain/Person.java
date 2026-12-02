@@ -1,4 +1,4 @@
-package pl.piomin.domain;
+package pl.piomin.services.domain;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;

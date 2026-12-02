@@ -1,4 +1,4 @@
-package pl.piomin;
+package pl.piomin.services;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.instancio.Instancio;
@@ -11,9 +11,9 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-import pl.piomin.controller.PersonController;
-import pl.piomin.domain.Person;
-import pl.piomin.repository.PersonRepository;
+import pl.piomin.services.controller.PersonController;
+import pl.piomin.services.domain.Person;
+import pl.piomin.services.repository.PersonRepository;
 
 import java.util.List;
 import java.util.Optional;
