@@ -8,7 +8,6 @@
         <groupId>pl.piomin.services</groupId>
         <artifactId>kubernetes-quickstart</artifactId>
         <version>1.0-SNAPSHOT</version>
-        <relativePath>../pom.xml</relativePath>
     </parent>
 
     <groupId>pl.piomin</groupId>

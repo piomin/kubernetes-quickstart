@@ -20,6 +20,7 @@
     </modules>
 
     <properties>
+        <spring-boot.version>4.2.0</spring-boot.version>
         <sonar.moduleKey>${project.artifactId}</sonar.moduleKey>
     </properties>
 
