@@ -1,4 +1,4 @@
-package pl.piomin;
+package pl.piomin.services;
 
 import org.instancio.Instancio;
 import org.instancio.Select;
@@ -7,13 +7,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.TestRestTemplate;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.HttpStatus;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
-import pl.piomin.domain.Person;
+import pl.piomin.services.domain.Person;
 
-import java.util.NoSuchElementException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -28,7 +28,7 @@ public class PersonControllerTests {
 
     @Container
     @ServiceConnection
-    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:17")
+    static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:17")
             .withExposedPorts(5432);
 
     @Test
@@ -67,8 +67,8 @@ public class PersonControllerTests {
     @Order(4)
     void deleteAndGet() {
         restTemplate.delete("/persons/{id}", 1);
-        Person p = restTemplate.getForObject("/persons/{id}", Person.class, 1);
-        assertNull(p.getId());
+        var response = restTemplate.getForEntity("/persons/{id}", Person.class, 1);
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
     }
 
 }

@@ -2,7 +2,10 @@ package pl.piomin.ch9.controller;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import pl.piomin.ch9.domain.Person;
 import pl.piomin.ch9.repository.PersonRepository;
 
@@ -28,7 +31,8 @@ public class PersonController {
     @GetMapping("/{id}")
     public Person getById(@PathVariable("id") Integer id) {
         LOG.info("Get person by id={}", id);
-        return repository.findById(id).orElseThrow();
+        return repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Person not found: " + id));
     }
 
     @GetMapping("/age/{age}")
@@ -44,13 +48,17 @@ public class PersonController {
     }
 
     @PostMapping
-    public Person addNew(@RequestBody Person person) {
+    public Person addNew(@Valid @RequestBody Person person) {
         LOG.info("Add new person: {}", person);
         return repository.save(person);
     }
 
     @PutMapping
-    public void update(@RequestBody Person person) {
+    public void update(@Valid @RequestBody Person person) {
+        if (person.getId() == null || !repository.existsById(person.getId())) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Person not found: " + person.getId());
+        }
+        LOG.info("Update person: {}", person);
         repository.save(person);
     }
 }

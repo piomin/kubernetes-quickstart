@@ -1,4 +1,4 @@
-package pl.piomin;
+package pl.piomin.services;
 
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.PersistenceUnit;
